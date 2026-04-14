@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القيم - تطبيق المحاسبة</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#06060f">
+    <link rel="icon" href="assets/icons/icon-192.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div id="offline-banner" class="offline-banner">أنت تعمل حالياً في وضع عدم الاتصال. سيتم حفظ البيانات محلياً.</div>
+
+    <div class="container">
+        <header>
+            <h1>القيم للمحاسبة</h1>
+            <div id="connection-status"></div>
+        </header>
+
+        <main>
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">إجمالي الحسابات</div>
+                    <div id="total-accounts" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">إجمالي الرصيد</div>
+                    <div id="total-balance" class="stat-value">0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">آخر عملية</div>
+                    <div id="last-transaction" class="stat-value">-</div>
+                </div>
+            </section>
+
+            <div class="card">
+                <h2>إدارة الحسابات</h2>
+                <form id="account-form">
+                    <div class="form-group">
+                        <label for="account_name">اسم الحساب</label>
+                        <input type="text" id="account_name" required placeholder="مثال: حساب الصندوق">
+                    </div>
+                    <div class="form-group">
+                        <label for="account_number">رقم الحساب</label>
+                        <input type="text" id="account_number" required placeholder="مثال: 101">
+                    </div>
+                    <button type="submit" class="btn btn-primary">إضافة حساب</button>
+                </form>
+                <table id="accounts-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الحساب</th>
+                            <th>اسم الحساب</th>
+                            <th>الرصيد</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>تسجيل قيود محاسبية</h2>
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label for="trans_account">الحساب</label>
+                        <select id="trans_account" required>
+                            <option value="">اختر الحساب...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="trans_desc">الوصف</label>
+                        <input type="text" id="trans_desc" required placeholder="مثال: سداد فاتورة">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-group">
+                            <label for="trans_debit">مدين (Debit)</label>
+                            <input type="number" id="trans_debit" step="0.01" value="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="trans_credit">دائن (Credit)</label>
+                            <input type="number" id="trans_credit" step="0.01" value="0.00">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">تسجيل العملية</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>كشف الحساب</h2>
+                <table id="transactions-table">
+                    <thead>
+                        <tr>
+                            <th>التاريخ</th>
+                            <th>الحساب</th>
+                            <th>الوصف</th>
+                            <th>مدين</th>
+                            <th>دائن</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed', err));
+            });
+        }
+    </script>
+</body>
+</html>
